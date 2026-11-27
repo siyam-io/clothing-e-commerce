@@ -96,6 +96,11 @@ export const isAllowedOrigin = (origin) => {
     return true;
   }
 
+  // Allow all Vercel deployment domains (*.vercel.app)
+  if (/^https:\/\/[a-zA-Z0-9.-]+\.vercel\.app$/.test(sanitized)) {
+    return true;
+  }
+
   if (process.env.NODE_ENV !== "production") {
     if (/^http:\/\/localhost(:\d+)?$/.test(sanitized)) return true;
     if (/^http:\/\/127\.0\.0\.1(:\d+)?$/.test(sanitized)) return true;
